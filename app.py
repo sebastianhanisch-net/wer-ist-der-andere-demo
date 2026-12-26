@@ -53,6 +53,17 @@ dann **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formul
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wer-ist-der-andere-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein fremder Stapler fährt nach einer festen Regel, aber welche es ist, sehen wir nicht. Unser Stapler hält eine Liste aller möglichen Regeln und streicht jede, die nicht zu dem passt, was der andere gerade getan hat. Dann nimmt er den Zug, für den im Mittel über alles noch Mögliche die wenigsten Restzüge herauskommen, gerechnet, als wäre danach alles bekannt. Ohne Liste kann er annehmen, der andere stehe, den nächsten Zug des anderen raten oder aus vielen Beobachtungen zählen. Die Demo zeigt an ausgedachten Lagern, wie nah der Planer mit Liste an den Planer herankommt, der die Regel kennt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wer-ist-der-andere-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 zahlen = _zahlen()
 eps = zahlen["einstellungen"]["eps"]
 
@@ -225,6 +236,25 @@ Die Familien sind selbst entworfen; alle Zahlen gelten nur für sie und nicht f�
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wer-ist-der-andere-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist die beobachtbare Lage $x$ (Paletten, unser Stapler, fremder Stapler). Verborgen ist, welches der zwölf Verhalten $v$ der andere hat, samt seinem inneren Zustand $m$. Gesucht ist der nächste eigene Zug $a$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x$ | beobachtete Lage: Felder der Paletten und beider Stapler |
+| $a$ | unser Zug: oben, unten, links, rechts, warten |
+| $v$, $m$ | Verhalten (1 bis 12) und sein innerer Zustand, $M_v$ Zustände je Verhalten |
+| $b(v,m)$ | Gewicht (Wahrscheinlichkeit) der Möglichkeit $(v,m)$ |
+| $f_v(x,m,a)$ | neue Lage und neuer Zustand, wenn er nach Verhalten $v$ zieht |
+| $d_v(x,m)$ | Züge bis gelöst bei bekanntem $v$ und $m$ |
+| $Q_v(x,m,a)$ | Züge bis gelöst, wenn wir jetzt $a$ ziehen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wer-ist-der-andere-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben ist die beobachtbare Lage $x$ (Paletten, unser Stapler, fremder Stapler). Verborgen ist, welches der zwölf Verhalten $v$ der
